@@ -33,3 +33,14 @@ No GitHub Actions, execute o workflow **Build Android POCO X7** e baixe o artefa
 - Nenhum código nativo de hooks, leitura/escrita de memória ou lógica de jogo foi modificado nesta revisão.
 
 Esta revisão foi validada estruturalmente (integridade do ZIP, XML e arquivos de configuração). A compilação Android e o teste físico no POCO X7 ainda precisam ser executados pelo GitHub Actions e no aparelho.
+
+## Reconhecimento visual de vídeo (captura autorizada)
+
+O menu inicial agora oferece **Reconhecer vídeo na tela**. Abra primeiro um vídeo de treinamento no Media Player, volte ao Cod12 e inicie a captura. O Android exibirá a confirmação de compartilhamento/captura de tela; a análise só começa após a autorização. O serviço usa MediaProjection e ML Kit Object Detection em modo de fluxo para marcar objetos classificados como `Person`.
+
+- A permissão de sobreposição é solicitada separadamente para desenhar as caixas.
+- Para encerrar, volte ao Cod12 e use **Parar reconhecimento**.
+- A detecção é genérica: não identifica facção/equipe, não garante que uma pessoa seja inimiga e pode falhar em personagens pequenos, parcialmente ocultos ou em movimento rápido.
+- Conteúdos protegidos por DRM ou marcados como tela segura podem aparecer pretos e não podem ser analisados.
+- O modelo do ML Kit pode precisar ser baixado pelo Google Play Services na primeira execução.
+- Esta função foi pensada para análise de vídeos de treinamento autorizados. Não acessa memória, objetos internos ou dados do jogo.

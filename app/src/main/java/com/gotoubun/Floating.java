@@ -301,6 +301,14 @@ protected void onDraw(Canvas canvas) {
 
 
     void AddFeatures() {    
+        AddText(0, "TREINAMENTO VISUAL :", 12, Typeface.BOLD, "#FFFFFFFF");
+        AddButton(0, "Iniciar reconhecimento da tela", ViewGroup.LayoutParams.MATCH_PARENT, convertSizeToDp(48), 4, v -> {
+            Intent captureIntent = new Intent(Floating.this, ScreenTrainingActivity.class);
+            captureIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(captureIntent);
+        });
+        AddButton(0, "Parar reconhecimento da tela", ViewGroup.LayoutParams.MATCH_PARENT, convertSizeToDp(48), 4, v ->
+            stopService(new Intent(Floating.this, ScreenCaptureService.class)));
         AddText(0, "Menu ESP :", 10, Typeface.BOLD, "#FFFFFFFF");
 		AddSwitch(0, "ESP Player Line", false, new CompoundButton.OnCheckedChangeListener() {
 				@Override
