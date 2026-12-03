@@ -51,13 +51,15 @@ jobs:
           git reset -q -- .github/workflows/
           git diff --cached --quiet || git commit -m "Extract Cod12 project"
           git push
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-      - name: Install Android SDK
+      - name: Install Android SDK packages
         run: |
-          sdkmanager "platforms;android-30" \
-                     "build-tools;30.0.3" \
-                     "ndk;23.1.7779620"
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          sdkmanager --version
+          yes | sdkmanager --licenses
+          sdkmanager --install \
+            "platforms;android-30" \
+            "build-tools;30.0.3" \
+            "ndk;23.1.7779620"
       - name: Set up Java 11 for Gradle
         uses: actions/setup-java@v4
         with:
