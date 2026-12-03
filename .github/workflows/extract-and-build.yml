@@ -13,72 +13,61 @@ permissions:
 jobs:
   extract-and-build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           token: ${{ github.token }}
-
-      - name: Set up Java 11
+      - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '11'
-
+          java-version: '17'
       - name: Install unzip
         run: |
           sudo apt-get update
           sudo apt-get install -y unzip
-
       - name: Check ZIP
         run: |
           test -f Cod12_POCO_X7_v2.zip
           unzip -t Cod12_POCO_X7_v2.zip
-
       - name: Extract project
         run: |
           mkdir -p extracted
           unzip -oq Cod12_POCO_X7_v2.zip -d extracted
-
           ROOT=$(find extracted \( -name settings.gradle -o -name settings.gradle.kts \) -print -quit)
-
           if [ -z "$ROOT" ]; then
             echo "Arquivo settings.gradle não encontrado"
             exit 1
           fi
-
           PROJECT_DIR=$(dirname "$ROOT")
-
           cp -a "$PROJECT_DIR"/. .
-
           rm -rf extracted
-
       - name: Commit extracted project
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
           git add -A
           git reset -q -- .github/workflows/
-
           git diff --cached --quiet || git commit -m "Extract Cod12 project"
           git push
-
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-
       - name: Install Android SDK
         run: |
           sdkmanager "platforms;android-30" \
                      "build-tools;30.0.3" \
                      "ndk;23.1.7779620"
-
+      - name: Set up Java 11 for Gradle
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
       - name: Build APK
         run: |
           chmod +x gradlew
+          java -version
           ./gradlew assembleDebug --stacktrace
-
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
