@@ -27,7 +27,9 @@ jobs:
           java-version: '11'
 
       - name: Install unzip
-        run: sudo apt-get update && sudo apt-get install -y unzip
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip
 
       - name: Check ZIP
         run: |
@@ -39,7 +41,7 @@ jobs:
           mkdir -p extracted
           unzip -oq Cod12_POCO_X7_v2.zip -d extracted
 
-          ROOT=$(find extracted -name settings.gradle -o -name settings.gradle.kts | head -n 1)
+          ROOT=$(find extracted \( -name settings.gradle -o -name settings.gradle.kts \) -print -quit)
 
           if [ -z "$ROOT" ]; then
             echo "Arquivo settings.gradle não encontrado"
@@ -58,6 +60,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add -A
+          git reset -q -- .github/workflows/
+
           git diff --cached --quiet || git commit -m "Extract Cod12 project"
           git push
 
