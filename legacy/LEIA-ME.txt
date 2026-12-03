@@ -1,0 +1,5 @@
+Arquivos arquivados do pacote original.
+
+Projeto-Limpo.zip é uma cópia antiga de fontes e pode estar desatualizada.
+ProjetoAndroid.apk não é um APK instalável; é um arquivo ZIP com conteúdo-fonte.
+Não extraia estes arquivos por cima do projeto atual.
